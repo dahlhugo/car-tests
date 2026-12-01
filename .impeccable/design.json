@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T12:00:00Z",
+  "title": "Design System: CarReviews",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Muted Signal Amber",
+        "canonical": "#B45309",
+        "tonalRamp": ["#451A03", "#78350F", "#92400E", "#B45309", "#D97706", "#E6A566", "#F4EAE0", "#FDF8F3"]
+      },
+      "paper-bg": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#F8F7F4",
+        "tonalRamp": ["#18191B", "#34373D", "#595D64", "#8B8E94", "#C8C4B8", "#DFDCD3", "#F1EFEA", "#F8F7F4"]
+      },
+      "bar-charcoal": {
+        "role": "neutral",
+        "displayName": "Matte Charcoal",
+        "canonical": "#18191B",
+        "tonalRamp": ["#0E0F10", "#18191B", "#26272B", "#3A3C42", "#595D64", "#8B8E94", "#C4C6CC", "#F1F2F4"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Car model titles and top-level page headings." },
+      "headline": { "displayName": "Headline", "purpose": "Uppercase section bars and column headings." },
+      "body": { "displayName": "Body", "purpose": "Cited consensus summaries at 66ch reading measure." },
+      "label": { "displayName": "Data & Citations", "purpose": "Tabular measurements, [rN] citation buttons, and provenance metadata." }
+    },
+    "shadows": [
+      {
+        "name": "search-overlay",
+        "value": "0 12px 28px rgba(24, 25, 27, 0.16)",
+        "purpose": "Transient floating search dropdown over dossier content."
+      }
+    ],
+    "motion": [
+      {
+        "name": "depth-reveal",
+        "value": "220ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Subtle vertical settle when switching reading depth panels (disabled under prefers-reduced-motion)."
+      }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "1120px" },
+      { "name": "mobile", "value": "760px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Compare CTA Button",
+      "kind": "button",
+      "refersTo": "button-compare",
+      "description": "Primary top-bar action launching the side-by-side comparison view.",
+      "html": "<a class=\"ds-compare-cta\" href=\"#\"><span>Compare (2)</span><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M13 5l7 7-7 7\"></path></svg></a>",
+      "css": ".ds-compare-cta { display: inline-flex; align-items: center; gap: 6px; background: #B45309; color: #FFFFFF; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 3px; transition: background-color 140ms ease; } .ds-compare-cta:hover { background: #92400E; } .ds-compare-cta:focus-visible { outline: 2px solid #B45309; outline-offset: 2px; }"
+    },
+    {
+      "name": "Pin to Compare Button",
+      "kind": "button",
+      "refersTo": "button-pin",
+      "description": "Toggle button pinning a car model into the persistent comparison tray.",
+      "html": "<button type=\"button\" class=\"ds-pin-btn\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 5v14M5 12h14\"></path></svg><span>Pin to Compare</span></button>",
+      "css": ".ds-pin-btn { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 1px solid #C8C4B8; color: #18191B; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 6px 11px; cursor: pointer; transition: border-color 140ms ease, background-color 140ms ease; } .ds-pin-btn:hover { border-color: #18191B; background: #F1EFEA; } .ds-pin-btn:focus-visible { outline: 2px solid #B45309; outline-offset: 2px; }"
+    },
+    {
+      "name": "Citation Chip",
+      "kind": "chip",
+      "refersTo": "chip-citation",
+      "description": "Interactive inline [rN] marker inspecting the underlying source quote.",
+      "html": "<button type=\"button\" class=\"ds-cite\">[r3]</button>",
+      "css": ".ds-cite { appearance: none; border: none; background: #EAE7DF; color: #34373D; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 1px 5px; cursor: pointer; line-height: 1.2; transition: background-color 120ms ease, color 120ms ease; } .ds-cite:hover, .ds-cite:focus-visible { background: #B45309; color: #FFFFFF; outline: none; }"
+    },
+    {
+      "name": "Model Search Input",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Top-bar live model search field with keyboard shortcut indicator.",
+      "html": "<div class=\"ds-search\"><input class=\"ds-search-in\" type=\"search\" placeholder=\"Search car model (e.g. Volvo EX30)...\" /><kbd class=\"ds-kbd\">/</kbd></div>",
+      "css": ".ds-search { position: relative; display: flex; align-items: center; max-width: 360px; background: #18191B; padding: 8px; } .ds-search-in { width: 100%; background: #26272B; border: 1px solid #3A3C42; border-radius: 3px; color: #F8F7F4; font-family: 'Source Sans 3', sans-serif; font-size: 14px; padding: 7px 32px 7px 12px; } .ds-search-in:focus-visible { outline: 2px solid #B45309; outline-offset: 2px; } .ds-kbd { position: absolute; right: 18px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #B4B7BE; border: 1px solid #3A3C42; padding: 0 5px; }"
+    },
+    {
+      "name": "Measured vs. Claimed Scale Row",
+      "kind": "custom",
+      "description": "Calibrated horizontal indicator separating measured test results from manufacturer claims.",
+      "html": "<div class=\"ds-ledger\"><div class=\"ds-lr-top\"><span>0–62 mph</span><span class=\"ds-val\">3.6 s</span></div><div class=\"ds-scale\"><div class=\"ds-tick-m\" style=\"width:72%\"></div><div class=\"ds-tick-c\" style=\"left:76%\"></div></div><div class=\"ds-note\"><span>Measured [r3]</span><span>Claim: 3.7 s</span></div></div>",
+      "css": ".ds-ledger { background: #F4F2ED; padding: 12px; font-family: 'Source Sans 3', sans-serif; color: #18191B; border-bottom: 1px solid #DFDCD3; } .ds-lr-top { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; } .ds-val { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-scale { height: 5px; background: #E2DFD7; position: relative; margin-bottom: 5px; } .ds-tick-m { position: absolute; left: 0; top: 0; bottom: 0; background: #18191B; } .ds-tick-c { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #B45309; } .ds-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #595D64; display: flex; justify-content: space-between; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Graphite & Amber Test Monograph",
+    "overview": "CarReviews is a calm, quote-verified automotive reading system built for car buyers comparing real-world road tests across international publications. It pairs a disciplined matte charcoal navigation bar with warm uncoated-paper reading surfaces and stone side rails, reserving a single muted amber accent strictly for active reading depth, manufacturer-claim ticks, and the primary comparison action.",
+    "keyCharacteristics": [
+      "Warm paper ground framed by tonal stone rails and a matte charcoal top bar",
+      "Single muted amber accent used sparingly so active depth, claims, and compare CTAs stand out immediately",
+      "Strict visual separation between solid-ink publication-measured tests and amber-tick manufacturer claims",
+      "Square-edged architectural containers with 1px structural rules rather than soft elevated cards"
+    ],
+    "rules": [
+      {
+        "name": "The One-Accent Restraint Rule",
+        "body": "Muted Signal Amber carries active position, manufacturer-claim markers, and the primary Compare action; never introduce competing secondary hues into badges or charts.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measured-vs-Claimed Visual Rule",
+        "body": "Publication-measured test figures always render as solid Matte Charcoal bars; manufacturer WLTP/spec claims always render as vertical Muted Signal Amber hairline ticks in a separate section.",
+        "section": "colors"
+      },
+      {
+        "name": "The Data-Only Mono Rule",
+        "body": "JetBrains Mono is reserved for citations ([rN]), numerical measurements, market codes, and provenance metadata—never for running prose or primary titles.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tonal Separation Rule",
+        "body": "Columns and sections separate via paper-to-stone tonal shifts and 1px hairlines; shadows appear only on transient floating overlays.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep manufacturer claims (is_manufacturer_claim=true) visually and structurally separated from publication-measured tests at all times.",
+      "Do render every [rN] marker as an interactive button linked to its verified verbatim quote and original publication URL.",
+      "Do preserve the 66ch reading measure and warm paper ground (#F8F7F4) across all reading surfaces.",
+      "Do use consistent 1.5–2px stroke inline SVGs for UI icons."
+    ],
+    "donts": [
+      "Don't add kickers or eyebrows above headings—let the model title and section headings carry their own weight.",
+      "Don't introduce extra accent colors beyond Muted Signal Amber (#B45309).",
+      "Don't place one-sided accent bars on rounded containers, or use hard offset shadows, gradient text, or glassmorphism.",
+      "Don't display unverified findings in consensus summaries or publish full article text instead of short credited quotes and links."
+    ]
+  }
+}
