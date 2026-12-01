@@ -1,0 +1,74 @@
+[llm]
+base_url = "https://openrouter.ai/api/v1"
+
+[llm.filter]
+model = "openrouter/free"
+temperature = 0
+prompt = "prompts/filter.md"
+
+[llm.classify]
+model = "openrouter/free"
+temperature = 0
+prompt = "prompts/classify.md"
+
+[llm.extract]
+model = "openrouter/free"       # pin a specific ":free" model for golden tests
+temperature = 0
+prompt = "prompts/extract.md"
+
+[llm.summarize]
+model = "openrouter/free"
+prompt = "prompts/summarize.md"
+
+[search]
+provider = "tavily"             # fallback when sitemap finds nothing; "none" to disable
+max_results = 20
+
+[fetch]
+default = "trafilatura"
+
+[[source]]
+name     = "Autocar"
+url      = "https://www.autocar.co.uk"
+market   = "UK"
+language = "en"
+tier     = 1
+
+[[source]]
+name     = "What Car?"
+url      = "https://www.whatcar.com"
+market   = "UK"
+language = "en"
+tier     = 1
+notes    = "Own real-world range tests"
+
+[[source]]
+name     = "Allt om Elbil"
+url      = "https://www.alltomelbil.se"
+market   = "SE"
+language = "sv"
+tier     = 2
+
+[[source]]
+name     = "ADAC"
+url      = "https://www.adac.de"
+market   = "DE"
+language = "de"
+tier     = 1
+notes    = "ADAC Autotest and Ecotest"
+
+# Disabled: robots.txt reserves text and data mining rights; enable only with written permission.
+# [[source]]
+# name     = "Teknikens Värld"         # Bonnier News, SE Copyright Act §15a
+# url      = "https://teknikensvarld.expressen.se"
+# market   = "SE"
+# language = "sv"
+# tier     = 1
+# notes    = "Own winter and moose tests"
+#
+# [[source]]
+# name     = "auto motor und sport"    # Motor Presse, UrhG §44b; contact ompi@motorpresse.de
+# url      = "https://www.auto-motor-und-sport.de"
+# market   = "DE"
+# language = "de"
+# tier     = 1
