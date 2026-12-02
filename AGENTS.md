@@ -4,7 +4,7 @@ The design plan is `carreviews-python-tool.md`. The code lives in `carreviews/` 
 
 ## Commands
 
-- Setup: `docker compose up -d`, `cp .env.example .env` (fill in the keys), `uv sync`, `uv run alembic upgrade head`
+- Setup: `docker compose up -d` (from repo root), then in `carreviews/`: `cp .env.example .env` (fill in the keys), `uv sync`, `uv run alembic upgrade head`
 - Tests: `uv run pytest -q`. These are offline. `test_extract_golden.py` is skipped unless `CARREVIEWS_GOLDEN=1` is set, and it then needs a pinned `[llm.extract]` model (not `openrouter/free`) and fixtures in `tests/fixtures/` (the format is in the file's docstring).
 - Schema change: edit `src/carreviews/db.py`, then `uv run alembic revision --autogenerate -m <msg>`. Review the result and run `uv run alembic upgrade head`. `alembic/env.py` reads `DATABASE_URL` from `.env`.
 - CLI: `uv run carreviews {find,ingest,reextract,summarize,show} ...`. `--config`, `--extract-model` and `--search-provider` go after the subcommand.

@@ -1,3 +1,6 @@
+# Keep project name so Docker reuses the existing carreviews_pgdata volume
+name: carreviews
+
 services:
   postgres:
     image: postgres:17
